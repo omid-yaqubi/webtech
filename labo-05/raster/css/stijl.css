@@ -1,0 +1,83 @@
+/* stijl.css - labo 5, raster (reset.css is linked before this file) */
+
+/* === tokens === */
+:root {
+    --vlak_a: #e9493f;
+    --vlak_b: #edd24a;
+    --vlak_c: #072f55;
+    --vlak_d: #52a51a;
+    --vlak_e: #efaad9;
+    --vlak_f: #a5f129;
+    --vlak_g: #ebc47a;
+    --vlak_h: #e8882c;
+
+    --font_family: Arial, sans-serif;
+    --font_color: white;
+    --font_size: 1.5rem;
+}
+
+/* === your rules === */
+.raster {
+    height: 95vh;
+    width: 95vw;
+    margin: 2.5vh auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    font-family: var(--font_family);
+    font-size: var(--font_size);
+    color: var(--font_color);
+    padding: 1rem;
+    gap: 1rem;
+    grid-template-areas:
+        "a . . b"
+        "c d e f"
+        "g . . h";
+}
+
+.vlak {
+    display: flex;
+    justify-content: end;
+    align-items: top;
+    padding: .5rem .75rem;
+}
+
+.vlak.a {
+    background-color: var(--vlak_a);
+    grid-area: a;
+}
+
+.vlak.b {
+    background-color: var(--vlak_b);
+    grid-area: b;
+}
+
+.vlak.c {
+    background-color: var(--vlak_c);
+    grid-area: c;
+}
+
+.vlak.d {
+    background-color: var(--vlak_d);
+    grid-area: d;
+}
+
+.vlak.e {
+    background-color: var(--vlak_e);
+    grid-area: e;
+}
+
+.vlak.f {
+    background-color: var(--vlak_f);
+    grid-area: f;
+}
+
+.vlak.g {
+    background-color: var(--vlak_g);
+    grid-area: g;
+}
+
+.vlak.h {
+    background-color: var(--vlak_h);
+    grid-area: h;
+}
