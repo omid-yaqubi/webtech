@@ -18,9 +18,7 @@
 
 /* === your rules === */
 .raster {
-    height: 95vh;
-    width: 95vw;
-    margin: 2.5vh auto;
+    height: 100vh;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     grid-template-rows: repeat(3, 1fr);
@@ -38,7 +36,6 @@
 .vlak {
     display: flex;
     justify-content: end;
-    align-items: top;
     padding: .5rem .75rem;
 }
 

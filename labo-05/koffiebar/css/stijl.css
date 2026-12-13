@@ -2,7 +2,191 @@
 
 /* === tokens === */
 :root {
-
+    --papier: #f4efe6;
+    --kaart: white;
+    --inkt: #2b2b2b;
+    --gedempt: #6b6b6b;
+    --balk-footer: #2f241d;
+    --tekst: #f4efe6;
+    --accent: #c8742e;
+    --balk-tekst: #f4efe6;
+    --tekst-family: Verdana, sans-serif;
+    --regelhoogte: 1.6;
+    --koppen-family: Georgia, serif;
+    --rand: #ddd5c8;
 }
 
 /* === your rules === */
+body {
+    font-family: var(--tekst-family);
+    line-height: var(--regelhoogte);
+    background-color: var(--papier);
+    color: var(--inkt);
+    display: grid;
+    grid-template-columns: 16rem 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "kop     kop"
+        "zijbalk inhoud"
+        "voet    voet";
+    min-height: 100vh;
+}
+
+header {
+    grid-area: kop;
+}
+
+aside {
+    grid-area: zijbalk;
+}
+
+main {
+    grid-area: inhoud;
+}
+
+footer {
+    grid-area: voet;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    padding: 1rem 2rem;
+    /* 1rem + 38.4px line = 70px bar */
+    background-color: var(--balk-footer);
+}
+
+.logo {
+    margin-right: auto;
+    color: var(--accent);
+    font-family: var(--koppen-family);
+    font-size: 1.5rem;
+    text-decoration: none;
+}
+
+nav ul {
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    color: var(--balk-tekst);
+    text-decoration: none;
+}
+
+nav a.actief {
+    color: var(--accent);
+}
+
+nav a:hover,
+nav a:focus {
+    text-decoration: underline;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    padding: 2rem;
+}
+
+main h1 {
+    font-family: var(--koppen-family);
+    font-size: 2.5rem;
+    line-height: 1.2;
+}
+
+.intro {
+    color: var(--gedempt);
+}
+
+.kaarten {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.kaart {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--kaart);
+    border-radius: .5rem;
+    box-shadow: 0 .25rem 1rem rgba(0, 0, 0, 1);
+}
+
+.kaart img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.kaart:not(:has(img)) {
+    border-top: .5rem solid var(--accent);
+}
+
+.tekst {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: .5rem;
+    padding: 1.5rem;
+}
+
+.prijs {
+    margin-top: auto;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.tekst h2 {
+    font-family: var(--koppen-family);
+    font-size: 1.5rem;
+}
+
+.badge {
+    position: absolute;
+    top: .75rem;
+    right: .75rem;
+    padding: .25rem .75rem;
+    border-radius: 1rem;
+    background-color: var(--accent);
+    color: #ffffff;
+    font-size: .75rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+}
+
+
+footer {
+    padding: 1rem;
+    background-color: var(--balk-footer);
+    color: var(--balk-tekst);
+    font-size: .875rem;
+    text-align: center;
+}
+
+aside {
+    padding: 2rem;
+    border-right: 1px solid var(--rand);
+    color: var(--gedempt);
+    font-size: .875rem;
+}
+
+aside h2 {
+    margin-top: 1.5rem;
+    color: var(--inkt);
+    font-family: var(--koppen-family);
+    font-size: 1.125rem;
+}
+
+aside h2:first-child {
+    margin-top: 0;
+}

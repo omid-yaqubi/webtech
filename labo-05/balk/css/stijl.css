@@ -2,7 +2,122 @@
 
 /* === tokens === */
 :root {
+    --papier: #f8f7f5;
+    --inkt: #1a1a1a;
+    --gedempt: #6b6b6b;
+    --balk: #000000;
+    --links: #9a9a9a;
+    --wit: #ffffff;
+    --balk-font-family: Georgia, serif;
+    --leeskolom-font-family: Verdana, sans-serif;
+    --koppen-font-family: Georgia, serif;
 
 }
 
 /* === your rules === */
+
+html {
+    scroll-padding-top: 3.5rem;
+}
+
+body {
+
+    font-family: var(--leeskolom-font-family);
+    line-height: 1.6;
+}
+
+header {
+    background-color: var(--balk);
+    color: var(--papier);
+    padding: 0 2rem;
+    height: 3.5rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    position: sticky;
+    top: 0;
+
+}
+
+header a {
+    text-decoration: none;
+
+}
+
+.logo {
+    font-family: var(--balk-font-family);
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--wit);
+    margin-right: auto;
+}
+
+header li a {
+    color: var(--links);
+    font-size: .75rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+}
+
+header li a:hover,
+header li a:focus {
+    color: var(--wit);
+}
+
+.actief {
+    color: var(--wit);
+}
+
+nav ul {
+    display: flex;
+    flex-direction: row;
+    list-style-type: none;
+    gap: 1.5rem;
+}
+
+main {
+    padding: 2rem;
+    max-width: 44rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.intro {
+    color: var(--gedempt);
+}
+
+.inhoud a {
+    color: var(--inkt);
+}
+
+main h1,
+main h2 {
+
+    font-family: var(--koppen-font-family);
+}
+
+main h1 {
+    font-size: 2.5rem;
+}
+
+main h2 {
+    font-size: 1.75rem;
+}
+
+section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    /* h2 and paragraphs */
+    margin-top: 2rem;
+    /* 1rem gap + 2rem = 3rem between rubrieken */
+}
+
+footer {
+    background-color: var(--balk);
+    color: var(--links);
+    font-size: .875rem;
+    text-align: center;
+}

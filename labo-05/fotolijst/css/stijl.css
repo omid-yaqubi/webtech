@@ -2,7 +2,68 @@
 
 /* === tokens === */
 :root {
+    --pagina-achtergrond: #111111;
+    --tekst-kleur: #f3efe6;
+    
+    --font-family: Verdana, sans-serif;
 
+    --groen: #4e9a52;
+    --roze: #f2a7d6;
+    --lime: #b4f52d;
+    --rood: #ea4d3d;
 }
 
 /* === your rules === */
+body {
+    background-color: var(--pagina-achtergrond);
+    color: var(--tekst-kleur);
+    font-family: var(--font-family);
+}
+
+.lijst {
+    width: 36rem;
+    margin: 4rem auto;
+    position: relative;
+}
+
+img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+}
+
+.vlakje {
+    width: 6rem;
+    aspect-ratio: 1/1;
+    position: absolute;
+}
+
+.groen {
+    background-color: var(--groen);
+    top: 2rem;
+    left: 2rem;
+}
+.roze {
+    background-color: var(--roze);
+    z-index: 1;
+    top: 5rem;
+    left: 5rem;
+}
+
+.lime {
+    background-color: var(--lime);
+    bottom: 6rem;
+    right: 6rem;
+}
+
+.rood {
+    background-color: var(--rood);
+    z-index: 1;
+    bottom: 3rem;
+    right: 3rem;
+}
+figcaption {
+    text-align: center;
+    font-size: .875rem;
+    margin-top: 1rem;
+}
