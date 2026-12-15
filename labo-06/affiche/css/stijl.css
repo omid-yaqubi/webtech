@@ -2,9 +2,122 @@
 
 /* === tokens === */
 :root {
-
+    --pagina: #1d1d1b;
+    --affiche: #2554ab;
+    --tekst: #fff8ee;
+    --donker: #1d1d1b;
+    --geel: #ffc83d;
+    --rood: #d6341c;
+    --wit: #ffffff;
+    --sticker: clamp(4rem, 14vw, 7rem);
 }
 
 /* === base: narrow screens first === */
+body {
+    background-color: var(--pagina);
+    font-family: sans-serif;
+}
+.affiche {
+    position: relative;
+    width: min(28rem, 100% - 2rem);
+    aspect-ratio: 3 / 4;
+    margin: 2rem auto;
+    padding: clamp(1.5rem, 6vw, 3rem);
+    background-color: var(--affiche);
+    color: var(--tekst);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+.affiche h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    line-height: 1.05;
+}
+.ondertitel {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.sticker {
+    position: absolute;
+    width: var(--sticker);
+    height: var(--sticker);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.75rem;
+}
+
+.datum {
+    top: 1rem;
+    left: 1rem;
+    z-index: 1;
+    background-color: var(--wit);
+    color: var(--donker);
+}
+
+.prijs {
+    top: 2.5rem;
+    left: 2.5rem;
+    z-index: 2;
+    background-color: var(--geel);
+    color: var(--donker);
+    border-radius: 50%;
+    font-size: 1.25rem;
+    z-index: 3;
+}
+.logo {
+    top: 4rem;
+    left: 4rem;
+    z-index: 2;
+    background-color: var(--donker);
+    font-family: Georgia, serif;
+    font-size: 1.25rem;
+}
+
+.uitverkocht {
+    top: 5.75rem;
+    left: 5.75rem;
+    z-index: 4;
+    background-color: var(--rood);
+    border-radius: 50%;
+}
 
 /* === media queries: below the base rules === */
+@media (min-width: 50rem) {
+    .logo {
+        top: auto;
+        left: auto;
+        right: 6rem;
+        bottom: 6rem;
+    }
+    .uitverkocht {
+        top: auto;
+        left: auto;
+        right: 3rem;
+        bottom: 3rem;
+    }
+
+    
+}
+@media (min-width: 62.5rem) {
+    .prijs {
+        top: 2rem;
+        left: auto;
+        right: 2rem;
+    }
+    .logo {
+        left: 2rem;
+        right: auto;
+        bottom: 2rem;
+    }
+    .uitverkocht {
+        right: 2rem;
+        bottom: 2rem;
+    }
+}

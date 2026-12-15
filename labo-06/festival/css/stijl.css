@@ -2,9 +2,149 @@
 
 /* === tokens === */
 :root {
-
+    --papier: #fff8ee;
+    --inkt: #1a1a1a;
+    --gedempt: #6b6b6b;
+    --accent: #d6341c;
+    --onderlijn: #e3d9c8;
+    --font-family: Verdana, sans-serif;
+    --regelhoogte: 1.6;
+    --koppentekst: Georgia, serif;
 }
 
 /* === base: narrow screens first === */
+body {
+    font-family: var(--font-family);
+    line-height: var(--regelhoogte);
+    color: var(--inkt);
+    background-color: var(--papier);
 
+}
+
+h1, h2 {
+    font-family: var(--koppentekst);
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw + 1rem, 4rem);
+    line-height: 1.1;
+}
+
+
+header {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1rem;
+    gap: 1rem;
+    align-items: center;
+}
+.logo {
+    font-family: var(--koppentekst);
+    font-size: 2rem;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+
+
+nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+nav a {
+    display: block;
+    padding: .75rem 1.25rem;
+    border: 2px solid var(--accent);
+    border-radius: 2rem;
+    color: var(--accent);
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+}
+
+nav a.actief {
+    background-color: var(--accent);
+    color: #ffffff;
+    
+}
+header a {
+    text-decoration: none;
+    color: var(--accent);
+}
+nav a:hover,
+nav a:focus {
+    background-color: #ffffff;
+    color: var(--inkt);
+}
+.held {
+    background-color: var(--accent);
+    color: white;
+    padding: clamp(1rem, 8vw, 6rem) clamp(1rem, 5vw, 4rem);
+
+}
+
+.held + section {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 5vw, 3rem) clamp(1rem, 5vw, 4rem);
+}
+.programma {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.programma li {
+    display: flex;
+    flex-wrap: wrap;
+    padding: .75rem 0;
+    border-bottom: 1px solid var(--onderlijn);
+}
+.programma time {
+    min-width: 4rem;
+    margin-right: 1rem;
+    color: var(--accent);
+    font-weight: bold;
+}
+.programma strong {
+    font-weight: bold;
+}
+.programma span {
+    margin-left: auto;                      /* location to the right */
+    color: var(--gedempt);
+}
+
+footer {
+    padding: 2rem 1rem;
+    color: var(--gedempt);
+    font-size: .875rem;
+    text-align: center;
+}
 /* === media queries: below the base rules === */
+
+@media (min-width: 50rem) {
+    nav {
+        align-self: auto;
+    }
+
+    nav ul {
+        flex-direction: row;
+        justify-content: center;
+    }
+}
+
+@media (min-width: 75rem) {
+    header {
+        flex-direction: row;
+        padding-inline: 3rem;
+    }
+
+    .logo {
+        margin-right: auto;
+    }
+}
