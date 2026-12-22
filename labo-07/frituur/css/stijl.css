@@ -2,9 +2,161 @@
 
 /* === tokens: five colour roles in hsl (7.7) === */
 :root {
+    color-scheme: light dark;
+    
+    /* Light mode */
+
+    --kleur-oppervlak: hsl(45 60% 96%);
+    --kleur-inkt: hsl(25 30% 12%);
+    --kleur-gedempt: hsl(25 10% 40%);
+    --kleur-accent: hsl(22 85% 40%);
+    --kleur-lijn: hsl(40 25% 80%);
+
+
+    --koppen-tekst: Georgia, serif;
+    --tekst: Verdana, sans-serif;
+    --regelhoogte: 1.5;
+    --regelhoogte-naam: 1.1;
+    --regelhoogte-rubriektitels: 1.2;
+
+ /* type scale, ratio 1.25 */
+  --text-s: 0.8rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --text-xl: 1.563rem;
+  --text-xxl: 1.953rem;
+  --text-xxxl: 2.441rem;
+
+  /* spacing scale, each step doubles */
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 4rem;
+
+  --letterafstand-labels: 0.08em;
 
 }
 
 /* === base === */
+body {
+    background-color: var(--kleur-oppervlak);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100svh;
+    font-family: var(--tekst);
+    line-height: var(--regelhoogte);
+    color: var(--kleur-inkt);
+}
+h2 {
+    font-family: var(--koppen-tekst);
+    font-size: var(--text-l);
+    line-height: var(--regelhoogte-rubriektitels);
+    border-bottom: 2px solid var(--kleur-accent);
+    padding-bottom: var(--space-xs);
+    margin-bottom: var(--space-s);
+}
 
+header {
+    max-width: 56rem;
+    margin-inline: auto;
+    text-align: center;
+    margin-block: var(--space-xl) var(--space-l);
+}
+.naam {
+    color: var(--kleur-accent);
+    font-size: var(--text-xxl);
+    line-height: var(--regelhoogte-naam);
+}
+.slogan {
+    color: var(--kleur-gedempt);
+    font-size: var(--text-m);
+    padding-top: var(--space-xs);
+}
+main {
+    max-width: 56rem;
+    margin-inline: auto;
+    
+
+    padding-inline: var(--space-m);
+    padding-bottom: var(--space-l);
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-l);
+
+    align-content: start;
+}
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m)
+}
+.menu li {
+    border-bottom: 1px dotted var(--kleur-lijn);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  padding-block: var(--space-s);
+}
+
+.prijs {
+    font-weight: bold;
+    color: var(--kleur-accent);
+}
+.label {
+    background-color: var(--kleur-accent);
+    color: var(--kleur-oppervlak);
+    font-size: var(--text-s);
+    font-weight: bold;
+    font-style: normal;
+    text-transform: uppercase;
+    letter-spacing: var(--letterafstand-labels);
+    padding-inline: var(--space-s);
+    border-radius: var(--space-xs);
+    margin-left: var(--space-s);
+    display: inline-block;
+}
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+aside {
+    border: 1px solid var(--kleur-lijn);
+    padding: var(--space-m);
+    border-radius: var(--space-s);
+    grid-column: 1 / -1;
+
+}
+
+.info p {
+    max-width: 65ch;
+    margin-bottom: var(--space-s)
+
+}
+
+.gedempt {
+    color: var(--kleur-gedempt);
+    font-size: var(--text-s);
+}
+
+footer {
+    border-top: 1px solid var(--kleur-lijn);
+    padding-block: var(--space-l);
+    text-align: center;
+    font-size: var(--text-s);
+    color: var(--kleur-gedempt);
+}
 /* === dark mode: tokens only (7.9) === */
+@media (prefers-color-scheme: dark) {
+    :root {
+     /* Dark mode */
+    --kleur-oppervlak: hsl(25 15% 10%);
+    --kleur-inkt: hsl(40 30% 92%);
+    --kleur-gedempt: hsl(30 10% 70%);
+    --kleur-accent: hsl(32 90% 62%);
+    --kleur-lijn: hsl(25 10% 28%);
+
+    }
+}

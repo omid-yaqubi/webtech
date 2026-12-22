@@ -2,9 +2,84 @@
 
 /* === tokens === */
 :root {
+    --papier: hsl(40, 30%, 97%);
+    --inkt: hsl(210, 25%, 12%);
+    --gedempt:hsl(210, 10%, 42%);
 
+    --hue: 210;
+
+    --kop: Georgia, serif;
+    --regelhoogte: 1.2;
+    --labels: Verdana, sans-serif;
+
+    --padding-p: 2rem;
+    --padding-left: 1rem;
+    --font-size: .875rem;
+    --text-l: 1.5rem
 }
 
 /* === base === */
+body {
+    display:grid;
+    grid-template-rows: auto 1fr;
+    min-height: 100svh;
+    background: var(--papier);
+    color: var(--color-ink);
+    
+}
+header {
+
+    padding: var(--padding-p) 0;
+}
+h1 {
+    font-family: var(--kop);
+    line-height: var(--regelhoogte);
+    font-size: var(--text-l);
+}
+
+header p {
+    color: var(--gedempt);
+    font-size: var(--font-size);
+}
+
+.ladder {
+    display:grid;
+    font-family: var(--labels);
+    font-weight: bold;
+    font-size: var(--font-size);
+}
+.trede, header {
+    padding-left: var(--padding-left);
+}
+.trede {
+    display: flex;
+    align-items: center;
+}
+.trede:nth-child(1) {
+    background-color: hsl(var(--hue) 55% 95%);
+}
+.trede:nth-child(2) {
+    background-color: hsl(var(--hue) 55% 85%);
+}.trede:nth-child(3) {
+    background-color: hsl(var(--hue) 55% 75%);
+}.trede:nth-child(4) {
+    background-color: hsl(var(--hue) 55% 65%);
+}.trede:nth-child(5) {
+    background-color: hsl(var(--hue) 55% 55%);
+}.trede:nth-child(6) {
+    background-color: hsl(var(--hue) 55% 45%);
+}.trede:nth-child(7) {
+    background-color: hsl(var(--hue) 55% 35%);
+}.trede:nth-child(8) {
+    background-color: hsl(var(--hue) 55% 25%);
+}.trede:nth-child(9) {
+    background-color: hsl(var(--hue) 55% 15%);
+}
+.trede:nth-child(10) {
+    background-color: hsl(var(--hue) 55% 5%);
+}
+.trede:nth-child(n + 6) {
+    color: var(--papier);
+}
 
 /* === the ten steps: one rule per step === */
